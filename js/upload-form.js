@@ -4,9 +4,13 @@ import {showUploadMessage} from './messages.js';
 const form = document.querySelector('.img-upload__form');
 const fileInput = form.querySelector('.img-upload__input');
 const overlay = form.querySelector('.img-upload__overlay');
+const preview = form.querySelector('.img-upload__preview img');
+const effectPreviews = form.querySelectorAll('.effects__preview');
+const defaultPreview = preview.getAttribute('src');
 const hashtags = form.querySelector('.text__hashtags');
 const description = form.querySelector('.text__description');
 const submitButton = form.querySelector('.img-upload__submit');
+let previewUrl;
 const pristine = new window.Pristine(form, {
   classTo: 'img-upload__field-wrapper',
   errorTextParent: 'img-upload__field-wrapper',
@@ -22,6 +26,10 @@ pristine.addValidator(description, (value) => value.length <= 140, 'Коммен
 const closeEditor = () => {
   form.reset();
   pristine.reset();
+  preview.src = defaultPreview;
+  effectPreviews.forEach((effectPreview) => effectPreview.style.removeProperty('background-image'));
+  URL.revokeObjectURL(previewUrl);
+  previewUrl = undefined;
   overlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onEscape);
@@ -38,7 +46,18 @@ function onEscape(event) {
 }
 
 fileInput.addEventListener('change', () => {
-  if (fileInput.files.length) {
+  const [file] = fileInput.files;
+
+  if (file) {
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+    }
+
+    previewUrl = URL.createObjectURL(file);
+    preview.src = previewUrl;
+    effectPreviews.forEach((effectPreview) => {
+      effectPreview.style.backgroundImage = `url("${previewUrl}")`;
+    });
     overlay.classList.remove('hidden');
     document.body.classList.add('modal-open');
     document.addEventListener('keydown', onEscape);
