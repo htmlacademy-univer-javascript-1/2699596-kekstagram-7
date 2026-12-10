@@ -1,6 +1,6 @@
 const showLoadError = () => {
   const message = document.createElement('p');
-  message.classList.add('gallery-error');
+  message.classList.add('data-error');
   message.setAttribute('role', 'alert');
   document.querySelector('.pictures').prepend(message);
   message.textContent = 'Не удалось загрузить фотографии. Обновите страницу, чтобы повторить попытку.';

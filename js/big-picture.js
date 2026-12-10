@@ -5,6 +5,8 @@ const image = overlay.querySelector('.big-picture__img img');
 const caption = overlay.querySelector('.social__caption');
 const likesCount = overlay.querySelector('.likes-count');
 const commentCount = overlay.querySelector('.social__comment-count');
+const shownCount = commentCount.querySelector('.social__comment-shown-count');
+const totalCount = commentCount.querySelector('.social__comment-total-count');
 const commentsLoader = overlay.querySelector('.comments-loader');
 const commentsList = overlay.querySelector('.social__comments');
 const commentTemplate = commentsList.querySelector('.social__comment');
@@ -28,7 +30,7 @@ const showMoreComments = () => {
   const nextComments = allComments.slice(shownComments, shownComments + COMMENTS_PER_PAGE);
   commentsList.append(...nextComments.map(createComment));
   shownComments += nextComments.length;
-  commentCount.textContent = `${shownComments} из ${allComments.length} комментариев`;
+  shownCount.textContent = shownComments;
   commentsLoader.classList.toggle('hidden', shownComments === allComments.length);
 };
 
@@ -51,6 +53,7 @@ const openPicture = ({url, description, likes, comments}) => {
   caption.textContent = description;
   likesCount.textContent = likes;
   allComments = comments;
+  totalCount.textContent = allComments.length;
   shownComments = 0;
   commentsList.replaceChildren();
   commentCount.classList.remove('hidden');
