@@ -1,8 +1,12 @@
+import {sendPicture} from './api.js';
+import {showUploadMessage} from './messages.js';
+
 const form = document.querySelector('.img-upload__form');
 const fileInput = form.querySelector('.img-upload__input');
 const overlay = form.querySelector('.img-upload__overlay');
 const hashtags = form.querySelector('.text__hashtags');
 const description = form.querySelector('.text__description');
+const submitButton = form.querySelector('.img-upload__submit');
 const pristine = new window.Pristine(form, {
   classTo: 'img-upload__field-wrapper',
   errorTextParent: 'img-upload__field-wrapper',
@@ -26,7 +30,10 @@ const closeEditor = () => {
 function onEscape(event) {
   if (event.key === 'Escape' && event.target !== hashtags && event.target !== description) {
     event.preventDefault();
-    closeEditor();
+
+    if (!submitButton.disabled) {
+      closeEditor();
+    }
   }
 }
 
@@ -40,11 +47,35 @@ fileInput.addEventListener('change', () => {
 
 form.querySelector('.img-upload__cancel').addEventListener('click', (event) => {
   event.preventDefault();
-  closeEditor();
+
+  if (!submitButton.disabled) {
+    closeEditor();
+  }
 });
 
-form.addEventListener('submit', (event) => {
-  if (!pristine.validate()) {
-    event.preventDefault();
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (submitButton.disabled || !pristine.validate()) {
+    return;
   }
+
+  const data = new FormData(form);
+  submitButton.disabled = true;
+  let message;
+
+  try {
+    await sendPicture(data);
+    message = 'success';
+  } catch (error) {
+    message = 'error';
+  } finally {
+    submitButton.disabled = false;
+  }
+
+  if (message === 'success') {
+    closeEditor();
+  }
+
+  showUploadMessage(message);
 });
