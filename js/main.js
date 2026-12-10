@@ -1,7 +1,10 @@
 import './upload-effects.js';
 import './upload-form.js';
-import {photos} from './data.js';
+import {getPictures} from './api.js';
 import {renderPictures} from './pictures.js';
 import {openPicture} from './big-picture.js';
+import {showLoadError} from './messages.js';
 
-renderPictures(photos, openPicture);
+getPictures()
+  .then((pictures) => renderPictures(pictures, openPicture))
+  .catch(showLoadError);
