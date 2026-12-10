@@ -51,7 +51,7 @@ main {
   margin: 0 auto;
 }
 
-.gallery-error {
+.data-error {
   flex-basis: 100%;
   padding: 16px;
   color: #ffffff;
