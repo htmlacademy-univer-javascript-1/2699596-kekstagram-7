@@ -1,6 +1,9 @@
 import {sendPicture} from './api.js';
 import {showUploadMessage} from './messages.js';
 
+const MAX_HASHTAG_COUNT = 5;
+const MAX_DESCRIPTION_LENGTH = 140;
+
 const form = document.querySelector('.img-upload__form');
 const fileInput = form.querySelector('.img-upload__input');
 const overlay = form.querySelector('.img-upload__overlay');
@@ -19,9 +22,12 @@ const pristine = new window.Pristine(form, {
 const getTags = (value) => value.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
 pristine.addValidator(hashtags, (value) => getTags(value).every((tag) => /^#[\p{L}\p{N}]{1,19}$/u.test(tag)), 'Хэштег должен начинаться с # и содержать от 1 до 19 букв или цифр');
-pristine.addValidator(hashtags, (value) => getTags(value).length <= 5, 'Можно указать не больше пяти хэштегов');
-pristine.addValidator(hashtags, (value) => new Set(getTags(value)).size === getTags(value).length, 'Хэштеги не должны повторяться');
-pristine.addValidator(description, (value) => value.length <= 140, 'Комментарий должен содержать не больше 140 символов');
+pristine.addValidator(hashtags, (value) => getTags(value).length <= MAX_HASHTAG_COUNT, 'Можно указать не больше пяти хэштегов');
+pristine.addValidator(hashtags, (value) => {
+  const tags = getTags(value);
+  return new Set(tags).size === tags.length;
+}, 'Хэштеги не должны повторяться');
+pristine.addValidator(description, (value) => value.length <= MAX_DESCRIPTION_LENGTH, 'Комментарий должен содержать не больше 140 символов');
 
 const closeEditor = () => {
   form.reset();

@@ -7,7 +7,7 @@ const showLoadError = () => {
 };
 
 const showUploadMessage = (type) => {
-  const template = document.getElementById(type);
+  const template = document.querySelector(`#${type}`);
   const message = template.content.firstElementChild.cloneNode(true);
   const button = message.querySelector('button');
   const previousFocus = document.activeElement;
