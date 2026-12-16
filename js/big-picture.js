@@ -38,6 +38,8 @@ const closePicture = () => {
   overlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onEscape);
+  closeButton.removeEventListener('click', closePicture);
+  commentsLoader.removeEventListener('click', showMoreComments);
 };
 
 function onEscape(event) {
@@ -62,9 +64,8 @@ const openPicture = ({url, description, likes, comments}) => {
   overlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onEscape);
+  closeButton.addEventListener('click', closePicture);
+  commentsLoader.addEventListener('click', showMoreComments);
 };
-
-closeButton.addEventListener('click', closePicture);
-commentsLoader.addEventListener('click', showMoreComments);
 
 export {openPicture};

@@ -6,22 +6,23 @@ const ACTIVE_CLASS = 'img-filters__button--active';
 const filters = document.querySelector('.img-filters');
 
 const getRandomPictures = (pictures) => {
-  const shuffled = pictures.slice();
-  const count = Math.min(RANDOM_COUNT, shuffled.length);
+  const shuffledPictures = pictures.slice();
+  const count = Math.min(RANDOM_COUNT, shuffledPictures.length);
 
   for (let index = 0; index < count; index++) {
-    const randomIndex = getRandomInteger(index, shuffled.length - 1);
-    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+    const randomIndex = getRandomInteger(index, shuffledPictures.length - 1);
+    [shuffledPictures[index], shuffledPictures[randomIndex]] = [shuffledPictures[randomIndex], shuffledPictures[index]];
   }
 
-  return shuffled.slice(0, count);
+  return shuffledPictures.slice(0, count);
 };
 
 const initPictureFilters = (pictures, render) => {
+  const discussedPictures = pictures.slice().sort((first, second) => second.comments.length - first.comments.length);
   const getPicturesByFilter = {
     'filter-default': () => pictures,
     'filter-random': () => getRandomPictures(pictures),
-    'filter-discussed': () => pictures.slice().sort((first, second) => second.comments.length - first.comments.length),
+    'filter-discussed': () => discussedPictures,
   };
   let activeButton = filters.querySelector(`.${ACTIVE_CLASS}`);
   let renderTimeout;

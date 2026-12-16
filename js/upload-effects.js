@@ -20,8 +20,8 @@ const effectList = form.querySelector('.img-upload__effects');
 let scale = MAX_SCALE;
 let effect;
 
-const setScale = (next) => {
-  scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next));
+const setScale = (nextScale) => {
+  scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, nextScale));
   scaleInput.value = `${scale}%`;
   preview.style.transform = `scale(${scale / MAX_SCALE})`;
 };
